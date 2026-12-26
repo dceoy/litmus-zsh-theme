@@ -1,12 +1,12 @@
 # litmus-zsh-theme
 
-A color-reactive Zsh theme sensing local or SSH connections.
+A color-reactive Zsh theme sensing local, SSH, or container sessions.
 
 ![litmus-zsh-theme screenshot](img/screenshot.svg)
 
 ## Features
 
-- **Connection-aware colors**: prompt turns **cyan** on local sessions and **magenta** over SSH, so you always know where you are.
+- **Connection-aware colors**: prompt turns **cyan** on local sessions, **magenta** over SSH, and **yellow** inside containers, so you always know where you are.
 - **Timestamps**: bold blue `[YYYY-MM-DD HH:MM:SS]` on every prompt line.
 - **Git integration**: current branch displayed in the right prompt with a **blue ✔** (clean) or **green ✗** (dirty) indicator.
 - **Root indicator**: prompt symbol switches from `$` to `#` when running as root.
@@ -67,8 +67,8 @@ source ~/.zshrc
 ## Prompt Layout
 
 ```
-[2026-04-03 14:32:07] $                          main✔ [user@host:~/project]
-├── timestamp (blue) ──┘ └── symbol (cyan/magenta)  └── git + cwd (right prompt)
+[2026-04-03 14:32:07] $                                 main✔ [user@host:~/project]
+├── timestamp (blue) ──┘ └── symbol (cyan/magenta/yellow)  └── git + cwd (right prompt)
 ```
 
 | Element                 | Description                         |
@@ -81,13 +81,16 @@ source ~/.zshrc
 
 ## Color Reference
 
-| Context       | Color     |
-| ------------- | --------- |
-| Local session | Cyan      |
-| SSH session   | Magenta   |
-| Timestamp     | Bold blue |
-| Git clean     | Blue ✔    |
-| Git dirty     | Green ✗   |
+| Context           | Color     |
+| ----------------- | --------- |
+| Local session     | Cyan      |
+| SSH session       | Magenta   |
+| Container session | Yellow    |
+| Timestamp         | Bold blue |
+| Git clean         | Blue ✔    |
+| Git dirty         | Green ✗   |
+
+A session counts as a container, even over SSH, when `/.dockerenv` or `/run/.containerenv` exists, or when `container` or `KUBERNETES_SERVICE_HOST` is set. If your runtime provides none of these, add `ENV container=docker` to the image.
 
 ## License
 

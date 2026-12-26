@@ -1,6 +1,8 @@
 #!/usr/bin/env zsh
 
-if [[ -n "${SSH_CONNECTION}" ]]; then
+if [[ -e /.dockerenv || -e /run/.containerenv || -n "${container}" || -n "${KUBERNETES_SERVICE_HOST}" ]]; then
+  local connection_color='yellow'
+elif [[ -n "${SSH_CONNECTION}" ]]; then
   local connection_color='magenta'
 else
   local connection_color='cyan'

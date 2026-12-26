@@ -2,7 +2,9 @@
 
 setopt prompt_subst
 
-if [[ -n "${SSH_CONNECTION:-}" ]]; then
+if [[ -e /.dockerenv || -e /run/.containerenv || -n "${container:-}" || -n "${KUBERNETES_SERVICE_HOST:-}" ]]; then
+  typeset -g _litmus_connection_color='yellow'
+elif [[ -n "${SSH_CONNECTION:-}" ]]; then
   typeset -g _litmus_connection_color='magenta'
 else
   typeset -g _litmus_connection_color='cyan'
